@@ -68,7 +68,8 @@ def analyze_resume_bytes(file_bytes, job_description):
     jd_keywords = extract_keywords(job_description)
     resume_keywords = extract_keywords(resume_text)
 
-    matched_skills = list(set(jd_keywords) & set(resume_keywords))
+    matched_skills = sorted(set(jd_keywords) & set(resume_keywords))
+    missing_keywords = sorted(set(jd_keywords) - set(resume_keywords))
 
     experience_years = extract_experience(resume_text)
 
@@ -77,9 +78,11 @@ def analyze_resume_bytes(file_bytes, job_description):
 
     return {
         "matched_keywords": matched_skills[:20],
+        "missing_keywords": missing_keywords[:20],
         "experience_years": experience_years,
         "score": score,
-        "resume_preview": resume_text[:500]
+        "resume_preview": resume_text[:500],
+        "scoring_method": "Rule-based keyword overlap and experience heuristic",
     }
 
 
